@@ -50,7 +50,7 @@ An OLED display shows real-time slot status locally, while a web dashboard allow
 🔗 Communication
 	•	Uses ESP-NOW protocol for fast, connectionless communication between ESP modules
 	•	Wi-Fi used for web dashboard access
-
+---
 
 📊 Applications
 	•	Smart Cities
@@ -67,6 +67,4 @@ An OLED display shows real-time slot status locally, while a web dashboard allow
   
   
 👨‍💻 Authors
-	•	KVNM Krishnavamsi
 	•	Kommi Vishal Venkat Vaibhav
-	•	M Karthikeya
