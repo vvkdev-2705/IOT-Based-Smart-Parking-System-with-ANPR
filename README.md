@@ -1,70 +1,138 @@
-🚗 ESP32 IoT Smart Parking System
+🚗 ESP32 IoT Smart Parking System (with ANPR & ESP-NOW)
 
-An IoT-based smart parking system using ESP32 that provides real-time parking slot monitoring, automated gate control, and remote access via a web dashboard. The system integrates sensors, display, and computer vision for an efficient and intelligent parking solution.
+A complete smart parking solution using ESP32, featuring real-time slot monitoring, automated gate control, web dashboard, and license plate recognition using ESP32-CAM.
 
+----
 
-📌 Features
-	•	🚘 Real-time parking slot detection using IR sensors
-	•	🔐 Automated entry/exit gate using servo motor
-	•	📟 OLED display for on-site slot availability
-	•	🌐 Web dashboard for remote monitoring
-	•	📷 ESP32-CAM for Automatic Number Plate Recognition (ANPR)
-	•	⚡ ESP-NOW protocol for fast, low-power communication
-	•	💡 LED indicators for gate status
+📦  System Architecture
+	•	ESP32 DevKit (Main Controller)
+	•	Handles sensors, gate, OLED, web server
+	•	ESP32-CAM
+	•	Captures vehicle image
+	•	Sends plate data via ESP-NOW
+	•	ESP-NOW
+	•	Fast communication between boards
+	•	Web Server
+	•	Displays parking status and logs
 
+----
 
-🧠 System Overview
-
-The system uses an ESP32 DevKit as the main controller to process sensor data and manage operations. IR sensors detect vehicle presence at entry, exit, and parking slots. Based on availability, the servo motor controls the gate.
-An OLED display shows real-time slot status locally, while a web dashboard allows remote monitoring. The ESP32-CAM captures vehicle images and performs number plate recognition for security and tracking.
-
-🛠️ Components Used
+🔧  Hardware Requirements
 	•	ESP32 DevKit V1
-	•	ESP32-CAM Module
-	•	IR Sensors (Entry, Exit, Slot Detection)
-	•	Servo Motor (MG90S)
-	•	0.96” OLED Display (I2C)
-	•	LEDs (Red & Green)
-	•	Breadboard & Jumper Wires
-	•	5V Power Supply
+	•	ESP32-CAM (AI Thinker)
+	•	6× IR Sensors
+	•	MG90S Servo Motor
+	•	OLED Display (SSD1306, I2C)
+	•	2 LEDs (Red + Green)
+	•	5V Stable Power Supply
 
+----
 
-⚙️ Working Principle
-	1.	Vehicle arrives at entry → IR sensor detects presence
-	2.	System checks slot availability
-	3.	If available → gate opens using servo motor
-	4.	ESP32-CAM captures vehicle image (ANPR)
-	5.	Slot occupancy is updated using IR sensors
-	6.	OLED + Web dashboard display real-time status
-	7.	Gate closes after entry
+💻  Software Requirements
+	•	Arduino IDE
+	•	ESP32 Board Package
+	•	Libraries:
+	•	WiFi.h
+	•	WebServer.h
+	•	esp_now.h
+	•	esp_camera.h
+	•	ESP32Servo
+	•	Adafruit_GFX
+	•	Adafruit_SSD1306
+----
 
+🔌  Pin Configuration (FROM CODE)
+
+📍 ESP32 DevKit (Main)
+---------------+---------------
+Component      |       GPIO
+---------------+---------------
+IR Entry      			27
+IR Exit					26
+Slot 1					32
+Slot 2					33
+Slot 3					34
+Slot 4					35
+Servo					13
+Red LED					25
+Green LED				14
+OLED SDA				21
+OLED SCL				22
+
+----
+▶️  Upload Instructions
+
+🔹 ESP32 Main Board
+	•	Board: ESP32 Dev Module
+	•	Upload: ESP32_main_code.ino
+
+🔹 ESP32-CAM
+	•	Board: AI Thinker ESP32-CAM
+	•	Use FTDI programmer
+	•	Upload: ESP32_CAM_code.ino
+
+🚀  Running the System
+	1.	Power both ESP32 boards
+	2.	Open Serial Monitor Main ESP(115200)
+	3.	Main ESP and ESP CAM connects to WiFi (2.4Ghz only)
+	4.	IP address will be printed
+	5.	Open browser → enter IP
+----
+
+🧠 8. How It Works (ACTUAL LOGIC)
+
+🚗 Entry Flow
+	•	Entry IR detects car
+	•	System checks available slots
+	•	If available:
+	•	Gate opens (servo → 0°)
+	•	Green LED ON
+	•	ESP32-CAM captures image
+	•	Plate sent via ESP-NOW
+	•	Stored with timestamp
+-----
+
+🚙 Exit Flow
+	•	Exit IR detects vehicle
+	•	Gate opens
+	•	Slot freed
+-----
+
+🅿️ Slot Detection
+	•	IR sensors (active LOW)
+	•	LOW = occupied
+	•	System continuously updates:
+	•	OLED display
+	•	Web dashboard
+
+-----
 
 🌐 Web Dashboard
-	•	Displays:
-	•	Available slots
-	•	Occupied slots
-	•	Car entry/exit logs
-	•	Enables remote monitoring from any device
+Access via ESP32 IP
+Features:
+	•	Live slot count
+	•	System logs
+	•	Plate history (last 5 vehicles)
+	•	Timestamped entries
+	
+-----
+
+🔐  Setting Up Plate Recognizer API (ANPR)
+
+Your ESP32-CAM uses Plate Recognizer API to detect vehicle number plates. Follow these steps to get your API token.
+
+🌐 Step 1: Create Account
+	1.	Go to 👉 https://platerecognizer.com
+	2.	Click Sign Up
+	3.	Create a free account
 
 
-🔗 Communication
-	•	Uses ESP-NOW protocol for fast, connectionless communication between ESP modules
-	•	Wi-Fi used for web dashboard access
----
-
-📊 Applications
-	•	Smart Cities
-	•	Shopping Malls
-	•	Office Parking
-	•	Temporary Event Parking Systems
+🔑 Step 2: Get API Token
+	1.	After login, go to Dashboard
+	2.	Navigate to API Keys / Token section
+	3.	Copy your API token
 
 
-🚀 Future Improvements
-	•	Mobile app integration
-	•	Payment gateway for automated billing
-	•	AI-based parking prediction
-	•	Cloud database integration
-  
-  
-👨‍💻 Authors
-	•	Kommi Vishal Venkat Vaibhav
+⚙️ Step 3: Add Token in Code
+
+	
