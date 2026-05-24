@@ -52,7 +52,7 @@ A complete IoT-based smart parking system using ESP32 that enables real-time slo
 
 ## 🔌 Pin Configuration
 
-### 📍 ESP32 DevKit (Main Controller)
+### 📍 ESP32 DevKit ( Main Controller )
 
 | Component   | GPIO |
 |------------|------|
