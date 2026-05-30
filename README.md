@@ -4,7 +4,7 @@
 A complete IoT-based smart parking system using ESP32 that enables real-time slot monitoring, automated gate control, and license plate recognition (ANPR). The system integrates multiple ESP32 boards using ESP-NOW and provides a web dashboard for monitoring and logs.
 
 ---
-
+..
 ## 🏗️ System Architecture
 
 - **ESP32 DevKit (Main Controller)**
