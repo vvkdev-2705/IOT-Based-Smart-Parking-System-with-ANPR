@@ -10,6 +10,7 @@ A complete IoT-based smart parking system using ESP32 that enables real-time slo
 - **ESP32 DevKit (Main Controller)**
   - Handles sensors, gate control, OLED display, and web server
 
+
 - **ESP32-CAM**
   - Captures vehicle images
   - Sends license plate data via ESP-NOW
